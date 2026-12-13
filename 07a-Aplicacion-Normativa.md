@@ -1,33 +1,20 @@
-# Paso 7a — Aplicación Normativa: Identificación y Selección de Procesos
+# Paso 7 — Aplicación Normativa: Selección de Procesos Críticos
 
-## 1. Identificación de procesos involucrados
+## Método: principio de Pareto
 
-Identifique qué procesos del ciclo de vida del proyecto (caracterizados en [[03a-Mapa-Procesos-Caracterizacion]]) están involucrados en la gestión de calidad, riesgos y ruta crítica. Complete las tres tablas siguientes.
+Se identifican los procesos del ciclo de vida involucrados en la gestión de: (1) los requisitos de calidad no funcionales, (2) los riesgos, y (3) la ruta crítica del cronograma. De ellos se seleccionan, por Pareto (los pocos que explican la mayor parte de los posibles fallos), **tres procesos críticos** que serían la causa raíz más probable de un defecto de calidad, cronograma o riesgo.
 
-### 1.1 Procesos vs. requisitos de calidad (no funcionales)
+## Procesos críticos seleccionados
 
-| Proceso del ciclo de vida | ¿Está involucrado en la gestión de requisitos de calidad? (Cuál/Cuáles Requisitos) | Cómo se involucra |
-|---|---|---|
-| | | |
+| # | Proceso crítico (ISO 12207) | ¿Qué fallo previene (causa raíz)? | Conexión |
+|---|---|---|---|
+| 1 | **Verification (6.4.9)** | Fallo de **calidad**: que el producto no alcance la precisión ≥ 95% ni los demás RNF. Si no se verifica objetivamente, el defecto llega al usuario. | RNF-01, RNF-02, RNF-03; RSG-01 |
+| 2 | **Risk Management (6.3.4)** | Fallo por **riesgo no gestionado**: que un riesgo del dominio OCR (calidad de entrada, rendimiento, seguridad) se materialice sin tratamiento. | RSG-01 a RSG-05 |
+| 3 | **Project Assessment and Control (6.3.2)** | Fallo de **cronograma**: que una desviación en la ruta crítica no se detecte a tiempo y retrase todo el proyecto. | ACT-01→08 (ruta crítica) |
 
-### 1.2 Procesos vs. riesgos
+**Por qué estos tres (justificación Pareto):** el proyecto TextExtract concentra su riesgo de fracaso en tres frentes: no cumplir la precisión (calidad), no manejar los riesgos del OCR, y no terminar a tiempo. Esos tres frentes están gobernados precisamente por Verification, Risk Management y Project Assessment and Control. Controlar bien estos tres procesos cubre la mayor parte de las causas de fallo; el resto de procesos (diseño, implementación, etc.) son importantes pero sus fallos se detectan y corrigen a través de estos tres.
 
-| Proceso del ciclo de vida | ¿Está involucrado en la gestión de riesgos? (Cuál/Cuáles Riesgos) | Cómo se involucra |
-|---|---|---|
-| | | |
-
-### 1.3 Procesos vs. ruta crítica del cronograma
-
-| Proceso del ciclo de vida | ¿Está involucrado en la ruta crítica del cronograma? (Cuál/Cuáles Actividades) | Cómo se involucra |
-|---|---|---|
-| | | |
-
-## 2. Selección consolidada (mínimo 3, principio de Pareto)
-
-A partir de las tres tablas anteriores, seleccione un mínimo de tres (3) procesos que podrían representar la causa raíz de un posible fallo de calidad, cronograma o riesgo.
-
-| Proceso | Relacionado con (calidad / riesgos / ruta crítica) | Justificación de la selección |
-|---|---|---|
-| | | |
-
-> Por cada proceso de esta tabla, cree una página de caracterización a partir del molde [[07b-Molde-Caracterizacion-Proceso]] — cree una página nueva (Wiki → New Page) con el nombre `07c-Proceso-<Nombre>` (luego `07d-Proceso-<Nombre>`, y así sucesivamente) y copie en ella el contenido del molde y enlácela desde esta tabla y desde `_Sidebar.md`.
+La caracterización detallada de cada proceso (con citas textuales de ISO 12207 y CMMI, y narrativa de implementación) está en:
+- [[07c-Proceso-Verification]]
+- [[07d-Proceso-Risk-Management]]
+- [[07e-Proceso-Project-Assessment-Control]]
