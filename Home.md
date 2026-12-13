@@ -39,8 +39,8 @@ ejercicios son: Paso 5, Paso 6 y los tres procesos mínimos del Paso 7.
 | 6 | Presupuesto y curva S | [[06b-Presupuesto-Curva-S]] | ✅ |
 | 7 | Aplicación normativa: selección | [[07a-Aplicacion-Normativa]] | ✅ |
 | 7 | Caracterización de cada proceso | [[07c-Proceso-Verification]], [[07d-Proceso-Risk-Management]], [[07e-Proceso-Project-Assessment-Control]] | ✅ |
-| 8 | PMP | [[08a-PMP]] | ⬜ |
-| 8 | Contrato | [[08b-Contrato]] | ⬜ |
+| 8 | PMP | [[08a-PMP]] | ✅ |
+| 8 | Contrato | [[08b-Contrato]] | ✅ |
 
 > Marca ✅ cuando un artefacto esté listo. Recuerden que cualquier
 > integrante debe poder explicar cualquier sección en la sustentación.
