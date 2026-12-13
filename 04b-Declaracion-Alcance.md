@@ -1,63 +1,88 @@
-# Paso 4.1-4.2 — Declaración de Alcance, EDT y Entregables
+# Paso 4 — Declaración de Alcance, EDT y Entregables
 
-## 1. Objetivos del proyecto
+## Objetivos del proyecto
 
-| Objetivo | Descripción |
-| -------- | ----------- |
-|          |             |
+- **Objetivo general:** desarrollar TextExtract, una aplicación de software que convierte documentos escaneados (JPEG, PNG, PDF) en texto editable mediante OCR de alta precisión, facilitando la digitalización documental en educación, salud y finanzas.
+- **Objetivos específicos:**
+  1. Alcanzar una precisión de reconocimiento ≥ 95% sobre documentos de calidad media.
+  2. Procesar documentos de hasta 10 páginas en menos de 5 segundos.
+  3. Ofrecer una interfaz usable (SUS ≥ 70) con revisión asistida por nivel de confianza.
+  4. Garantizar disponibilidad (inactividad ≤ 1% mensual) y seguridad de documentos sensibles.
 
-## 2. Restricciones del proyecto
+## Restricciones
 
-| Tipo | Restricción |
-| ---- | ----------- |
-|      |             |
+- **De gestión:** el proyecto se planifica a 6 meses (según el modelo verbal). Para efectos académicos se desarrolla de forma individual.
+- **Tecnológicas:** servicio en la nube; dependencia de un motor OCR (propio o de terceros); formatos de entrada limitados a JPEG, PNG y PDF.
+- **Normativas:** cumplimiento de protección de datos para documentos de salud y finanzas (cifrado, control de acceso).
 
-## 3. Qué entra en el alcance
+## Qué entra en el alcance (In-Scope)
 
--
+- Carga de documentos escaneados en JPEG, PNG y PDF (incluido multipágina).
+- Preprocesamiento de imagen (deskew, binarización, reducción de ruido, orientación).
+- Reconocimiento OCR con puntaje de confianza por palabra y detección de idioma/layout.
+- Editor de corrección con revisión asistida por confianza (resaltado y navegación).
+- Exportación a TXT, DOCX y PDF buscable; almacenamiento, versiones y búsqueda full-text.
+- Administración: configuración del OCR, gestión de usuarios/roles e informes de rendimiento.
+- Integración vía API con un sistema de gestión documental externo.
 
-## 4. Qué NO entra en el alcance
+## Qué NO entra en el alcance (Out-of-Scope)
 
--
+- Reconocimiento de **escritura manuscrita** (solo texto impreso/mecanografiado).
+- **Traducción** del texto a otros idiomas.
+- Edición avanzada de documentos tipo procesador de texto (solo corrección del texto extraído).
+- Firma digital o validación legal de los documentos.
+- Aplicación móvil nativa (el alcance es la aplicación web en la nube).
 
-> Los criterios de aceptación y las exclusiones no se redactan como
-> secciones separadas: quedan cubiertos implícitamente por los
-> requisitos no funcionales y por lo declarado aquí como fuera de alcance.
+> Los criterios de aceptación quedan cubiertos por los requisitos no funcionales (umbrales oficiales) y las necesidades de negocio; las exclusiones son las listadas arriba.
 
-## 5. EDT / WBS
+## Entregables principales
 
-_Herramienta libre (diagrams.net, PowerPoint, Excel, a mano, etc.).
-Arrastra la imagen/captura directamente a este editor — GitHub la sube
-y genera el enlace automáticamente._
+| Entregable | Descripción |
+|---|---|
+| E1. Especificación de requisitos | Actores, necesidades y 43 requisitos (RF/RNF) en issues |
+| E2. Módulo de carga e ingesta | MOD-01 funcionando |
+| E3. Módulo de preprocesamiento + motor OCR | MOD-02 y MOD-03 (núcleo de precisión) |
+| E4. Módulo de editor y corrección | MOD-04 con revisión asistida |
+| E5. Módulo de exportación y almacenamiento | MOD-05 |
+| E6. Módulo de administración e informes | MOD-06 |
+| E7. Integración y despliegue en la nube | Puesta en producción |
 
-<!-- Arrastra aquí la imagen del EDT -->
+## EDT / WBS (Estructura de Desglose del Trabajo)
 
-## 6. Índice de entregables del proyecto
+```mermaid
+flowchart TD
+  P[TextExtract - OCR de Alta Precision]
 
-A continuación se enumeran todos los artefactos que componen este proyecto, dónde viven y qué contienen, a modo de índice rápido de todo el repositorio.
+  P --> G[1. Gestion del proyecto]
+  P --> R[2. Requisitos y analisis]
+  P --> D[3. Diseno]
+  P --> C[4. Construccion por modulos]
+  P --> T[5. Pruebas y calidad]
+  P --> I[6. Integracion y despliegue]
 
-| Artefacto                                         | Ubicación                                                                                          | Contenido, según la rúbrica                                                                                                                                                                                                                |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Extensión del modelo verbal                       | Wiki: `01-Extension-Modelo-Verbal`                                                                 | Funcionalidad adicional no contemplada explícitamente en el enunciado, junto con el requisito de calidad asociado, señaladas como decisión del equipo.                                                                                     |
-| Tailoring de requisitos (referencia)              | Wiki: `02a-Tailoring-Normativo-Requisitos`                                                         | Ejemplo resuelto de _tailoring_ de ISO/IEC/IEEE 12207 y CMMI, articulado con BABOK v3, para el proceso de requisitos. Material de referencia, no es un entregable evaluable por sí mismo.                                                  |
-| Actores                                           | Wiki: `02b-Actores`                                                                                | Actores y roles mencionados o inferibles del modelo verbal y de su extensión.                                                                                                                                                              |
-| Necesidades del negocio                           | Wiki: `02c-Necesidades-Negocio`                                                                    | El porqué de alto nivel del proyecto: qué problema de negocio resuelve.                                                                                                                                                                    |
-| Necesidades de los interesados                    | Wiki: `02d-Necesidades-Interesados`                                                                | Necesidades derivadas de los actores y de las necesidades de negocio: qué requiere cada actor para que la necesidad de negocio se satisfaga.                                                                                               |
-| Requisitos de interfaz                            | Wiki: `02e-Requisitos-Interfaz`                                                                    | Interacciones con otros sistemas o servicios mencionados o inferidos (APIs, pasarelas de pago, notificaciones, etc.).                                                                                                                      |
-| Requisitos funcionales/no funcionales             | Issues: módulos (`tipo:modulo`, issues padre) y requisitos (`tipo:funcional` / `tipo:no-funcional`, sub-issues) + Project, vista **Registro de Requisitos** | Requisitos de solución: funcionales, agrupados por módulo del sistema, y no funcionales.                                                                                                                                                   |
-| Mapa de procesos (completo)                       | Wiki: `03a-Mapa-Procesos-Caracterizacion`                                                           | Selección justificada de los procesos del ciclo de vida (estratégicos, de apoyo y clave), con su desglose de Entradas, Actividades, Salidas y Recursos, y el diagrama del mapa de procesos resultante.                                     |
-| Mapa de procesos (clave, generado)                | `docs/mapa-procesos.md`                                                                            | Representación interactiva, generada por el workflow de GitHub Actions, de las Entradas, Actividades, Salidas y Recursos de los procesos clave seleccionados.                                                                              |
-| Tailoring de planificación (referencia)           | Wiki: `04a-Tailoring-Normativo-Planificacion-Proyecto`                                             | Ejemplo resuelto de _tailoring_ de ISO/IEC/IEEE 12207 y CMMI para el proceso de planificación del proyecto. Material de referencia, no es un entregable evaluable por sí mismo.                                                            |
-| Alcance, EDT y entregables                        | Wiki: `04b-Declaracion-Alcance`                                                                    | Objetivos, restricciones, declaración de alcance (qué entra y qué no entra en el proyecto) y Estructura de Desglose del Trabajo (EDT/WBS), con su diagrama correspondiente.                                                                |
-| Modelo de ciclo de vida                           | Wiki: `04c-Modelo-Ciclo-Vida`                                                                      | Definición formal y justificada del modelo de ciclo de vida del proyecto, a partir del mapa de procesos del Paso 3, con su representación gráfica.                                                                                         |
-| Introducción a gestión de riesgos                 | Wiki: `05a-Intro-Gestion-Riesgos`                                                                   | _Tailoring_ de ISO/IEC/IEEE 12207 y CMMI aplicado a la gestión de riesgos, con cita textual de las cláusulas seleccionadas, e introducción de cómo el equipo la abordará.                                                                  |
-| Registro de riesgos                               | Issues (label `riesgo`) + Project, vista **Registro de Riesgos**                                   | Riesgos identificados, documentados con causa, efecto, responsable, análisis cualitativo (probabilidad × impacto) y plan de acción, consolidados como línea base de riesgos del proyecto.                                                  |
-| Introducción a estimación + FPA/Planning Poker    | Wiki: `06a-Intro-Estimacion`                                                                        | _Tailoring_ de ISO/IEC/IEEE 12207 y CMMI aplicado a la estimación, el cronograma y el presupuesto, con cita textual de las cláusulas seleccionadas; estimación de esfuerzos mediante Análisis de Puntos de Función (FPA) y Planning Poker. |
-| Cronograma, PERT y ruta crítica                   | Issues (label `actividad`) + Project, vista **Roadmap**                                            | Cronograma por hitos y actividades, con estimación PERT (optimista, más probable, pesimista), análisis de ruta crítica y diagrama de Gantt.                                                                                                |
-| Presupuesto y curva S                             | Wiki: `06b-Presupuesto-Curva-S`                                                                     | Presupuesto con reservas de contingencia y de gestión, integrado en una tabla o gráfico de curva S.                                                                                                                                        |
-| Aplicación normativa (identificación y selección) | Wiki: `07a-Aplicacion-Normativa`                                                                   | Identificación de los procesos involucrados en la gestión de calidad, riesgos y ruta crítica, y selección justificada de un mínimo de tres procesos críticos, siguiendo el principio de Pareto.                                            |
-| Caracterización de procesos (una por proceso)     | Wiki: `07b-Molde-Caracterizacion-Proceso` (molde, no se modifica) y una página por proceso (`07c-Proceso-<Nombre>`, `07d-Proceso-<Nombre>`, ...)                  | Caracterización de cada proceso seleccionado según ISO/IEC/IEEE 12207 y CMMI, con cita textual de cada cláusula, y narrativa de implementación que integra explícitamente todos los elementos seleccionados.                               |
-| PMP                                               | Wiki: `08a-PMP`                                                                                    | Estructura del Plan de Gestión del Proyecto según la ISO 16326:2009, con la cobertura explícita de cada sección de la norma a partir de lo desarrollado en los Pasos 1 a 7.                                                                |
-| Contrato                                          | Wiki: `08b-Contrato`                                                                               | Contrato del proyecto, según la forma y estructura explicada en clase.                                                                                                                                                                     |
+  G --> G1[1.1 Plan PMP]
+  G --> G2[1.2 Seguimiento y control]
 
-> **Nota:** cualquier página de wiki nueva que se genere durante el proyecto (por ejemplo, al duplicar el molde de caracterización del Paso 7 para procesos adicionales) debe añadirse **tanto a este índice como a la barra de navegación** (`_Sidebar.md`). Un artefacto que no aparece en ninguno de los dos lugares se considera, a efectos prácticos, inexistente para quien lo califica.
+  R --> R1[2.1 Actores y necesidades]
+  R --> R2[2.2 Requisitos RF/RNF]
+
+  D --> D1[3.1 Arquitectura del pipeline OCR]
+  D --> D2[3.2 Modelo de datos]
+  D --> D3[3.3 Diseno de interfaz y editor]
+
+  C --> C1[4.1 MOD-01 Carga]
+  C --> C2[4.2 MOD-02 Preprocesamiento]
+  C --> C3[4.3 MOD-03 Motor OCR]
+  C --> C4[4.4 MOD-04 Editor]
+  C --> C5[4.5 MOD-05 Exportacion]
+  C --> C6[4.6 MOD-06 Administracion]
+
+  T --> T1[5.1 Pruebas de precision con ground truth]
+  T --> T2[5.2 Pruebas de rendimiento]
+  T --> T3[5.3 Pruebas de usabilidad SUS]
+
+  I --> I1[6.1 Integracion con gestor documental]
+  I --> I2[6.2 Despliegue en la nube]
+```
+
+> El diagrama está en formato Mermaid (GitHub lo renderiza automáticamente). La relación del EDT con los hitos del cronograma se desarrolla en el Paso 6.
