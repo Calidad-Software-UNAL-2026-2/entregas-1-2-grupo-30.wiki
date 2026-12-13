@@ -1,14 +1,18 @@
-# Paso 2.3 — Necesidades de los Interesados
+# Paso 2 — Necesidades de los Interesados
 
-_Derivadas de los actores y las necesidades de negocio: qué necesita
-cada actor para que se cumpla la necesidad de negocio._
+Derivan de las necesidades de negocio y de los actores: **qué necesita cada actor** para que el proyecto cumpla su propósito.
 
-| Interesado | Necesidad | Relacionada con (necesidad de negocio) |
+| Interesado | Qué necesita | De qué necesidad de negocio viene |
 |---|---|---|
-| | | |
-
-> Los requisitos funcionales y no funcionales (desglose de estas
-> necesidades) se gestionan como **Issues**: cada módulo es un issue padre
-> (`tipo:modulo`) y sus requisitos son sub-issues (`tipo:funcional` /
-> `tipo:no-funcional`). Se listan, agrupados por módulo, en la vista
-> "Registro de Requisitos" del GitHub Project — no en esta página.
+| **Usuario final / Digitalizador** | Subir un documento y obtener el texto rápido (< 5 s para 10 páginas). | Digitalizar con precisión; reducir tiempo |
+| | Corregir los errores del OCR con el menor esfuerzo posible (resaltado por confianza). | Digitalizar con precisión |
+| | Exportar el resultado en el formato que use su flujo de trabajo (TXT, DOCX, PDF buscable). | Reutilizar la información |
+| **Administrador** | Configurar el OCR (idioma, umbral de confianza) según el tipo de documentos de su organización. | Digitalizar con precisión |
+| | Gestionar usuarios y roles. | Proteger información sensible |
+| | Ver informes de rendimiento para saber si el sistema cumple (tasa de éxito). | Reducir costos; cumplir normativas |
+| **Organización cliente** | Procesar grandes volúmenes sin que el sistema se caiga (inactividad ≤ 1% mensual). | Reducir costos y tiempo |
+| | Que la información quede buscable e integrable con su gestor documental. | Hacer la información buscable |
+| | Cumplir normativas de gestión documental y accesibilidad. | Cumplir normativas y accesibilidad |
+| **Analista de calidad / Soporte** | Que los errores (bugs) se corrijan en ≤ 48 h. | Reducir costos (mantenibilidad) |
+| | Medir la precisión real del reconocimiento. | Digitalizar con precisión |
+| **Sistema de gestión documental externo** | Recibir el texto y metadatos en un formato estándar vía API. | Hacer la información buscable y reutilizable |
