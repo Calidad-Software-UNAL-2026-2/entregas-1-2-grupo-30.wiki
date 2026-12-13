@@ -8,22 +8,25 @@ para navegar entre secciones.
 Cada uno de los cinco integrantes debe liderar y poder defender **un**
 ejercicio completo de *tailoring* (ISO/IEC/IEEE 12207 y CMMI). Los
 ejercicios son: Paso 5, Paso 6 y los tres procesos mínimos del Paso 7.
-Registren aquí el reparto antes de empezar.
+
+> **Nota:** este proyecto se desarrolla de forma **individual**. El equipo
+> (grupo 30) quedó conformado por un solo integrante, por lo que todos los
+> ejercicios de *tailoring* son liderados y defendidos por la misma persona.
 
 | Integrante (usuario de GitHub) | Ejercicio de *tailoring* que lidera |
 |---|---|
-| | Paso 5 — gestión de riesgos |
-| | Paso 6 — estimación, cronograma y presupuesto |
-| | Paso 7 — proceso 1: |
-| | Paso 7 — proceso 2: |
-| | Paso 7 — proceso 3: |
+| jgrajalesa | Paso 5 — gestión de riesgos |
+| jgrajalesa | Paso 6 — estimación, cronograma y presupuesto |
+| jgrajalesa | Paso 7 — proceso 1: _(por definir en Paso 7)_ |
+| jgrajalesa | Paso 7 — proceso 2: _(por definir en Paso 7)_ |
+| jgrajalesa | Paso 7 — proceso 3: _(por definir en Paso 7)_ |
 
 ## Estado de la entrega
 
 | Paso | Contenido | Dónde vive | Estado |
 |---|---|---|---|
-| 1 | Extensión del modelo verbal | [[01-Extension-Modelo-Verbal]] | ⬜ |
-| 2 | Actores, necesidades, requisitos de interfaz | [[02b-Actores]], [[02c-Necesidades-Negocio]], [[02d-Necesidades-Interesados]], [[02e-Requisitos-Interfaz]] | ⬜ |
+| 1 | Extensión del modelo verbal | [[01-Extension-Modelo-Verbal]] | ✅ |
+| 2 | Actores, necesidades, requisitos de interfaz | [[02b-Actores]], [[02c-Necesidades-Negocio]], [[02d-Necesidades-Interesados]], [[02e-Requisitos-Interfaz]] | ✅ |
 | 2 | Módulos y requisitos funcionales/no funcionales | Pestaña Issues + vista "Registro de Requisitos" del Project | ⬜ |
 | 3 | Caracterización del mapa de procesos | [[03a-Mapa-Procesos-Caracterizacion]] | ⬜ |
 | 3 | Mapa de procesos (clave) | `docs/mapa-procesos.md` (generado por Actions) | ⬜ |
