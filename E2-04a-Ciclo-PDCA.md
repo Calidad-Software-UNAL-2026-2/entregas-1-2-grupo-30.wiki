@@ -1,81 +1,63 @@
-# Entrega 2 · Paso 4a — Ciclo PDCA
+# Entrega 2 · Paso 4 — Ciclo de Mejora Continua (PDCA)
 
-> **Tipo de documento:** página de trabajo del equipo. Todo el Paso 4 se documenta en esta página.
->
-> Se simula **un (1) ciclo PDCA** sobre uno de los procesos críticos del Paso 3, elegido por el equipo, y se documenta directamente en esta página. El resultado del ciclo queda a criterio del equipo: un ciclo que no alcanza la meta también es válido.
+Se simula **un (1) ciclo PDCA** (Deming) sobre uno de los procesos críticos del Paso 3. En CMMI corresponde al área de Análisis y Resolución de Causas (CAR).
 
----
+**Proceso elegido:** Verification ([[E2-03b-KPI-Verification]]). Se elige porque gobierna el riesgo más alto del proyecto (RSG-01, precisión < 95%).
 
-## 0. Disparo
+## 1. Disparo
 
-- **Proceso crítico elegido y por qué:** _(nombre del proceso, enlace a su página de KPI `E2-03b-KPI-<Proceso>` o la que corresponda, y razón de la elección)_
-- **Momento del cronograma en que ocurre:** _(hito o actividad, con su número `#NN`)_
-- **KPI que cruzó su umbral de alerta:** _(nombre del KPI, tal como aparece en la página de KPI del proceso)_
-- **Qué pasó:** _(narrativa de la situación)_
-- **Valor observado del KPI (línea base del ciclo):**
-- **Umbral de alerta del KPI:**
-- **Por qué es una señal real de desviación y no una variación normal:**
+Durante la construcción del núcleo OCR (actividad [ACT-04], semanas 7–13), en el punto de control del hito **H3**, el KPI-V2 (eficacia de detección de defectos de precisión) se mide en **72%**, por debajo de su umbral de alerta (75%). Es decir, casi 3 de cada 10 defectos de precisión se están escapando de la verificación hacia incrementos posteriores.
 
-## 1. Planificar
+**Línea base del ciclo:** KPI-V2 = 72%.
 
-### 1.1 Diagrama de Ishikawa
+**¿Por qué es una desviación real y no variación normal?** Porque cruza el umbral de alerta definido y se repite en dos mediciones seguidas del hito; no es un dato aislado. Además coincide con la aparición de defectos de precisión en documentos que ya se habían dado por verificados.
 
-_(Elabore el diagrama con una herramienta libre e incrústelo aquí arrastrando la imagen al editor. Como mínimo con las categorías personas, proceso y herramientas, más las que el equipo considere; explique cada causa en la tabla.)_
+## 2. Planificar (Plan)
 
-| Categoría | Causa | Explicación |
-|---|---|---|
-| Personas | | |
-| Proceso | | |
-| Herramientas | | |
-| _(otra categoría que el equipo considere)_ | | |
+### Diagrama de Ishikawa (causas del escape de defectos)
 
-### 1.2 Cinco porqués
+```mermaid
+flowchart LR
+  P[KPI-V2 bajo: defectos de precision se escapan] 
+  PE[Personas] --> P
+  PR[Proceso] --> P
+  HE[Herramientas] --> P
+  DA[Datos] --> P
+  PE -.- PE1[Una sola persona verifica, sin revision cruzada]
+  PR -.- PR1[No hay criterio de verificacion por tipo de documento]
+  PR -.- PR2[Se verifica solo al final del incremento, no por lote]
+  HE -.- HE1[Conjunto de prueba ground truth pequeno y poco variado]
+  DA -.- DA1[Faltan documentos de baja calidad en el set de prueba]
+```
 
-Causa o causas seleccionadas del Ishikawa:
+### 5 porqués (sobre la causa del proceso/datos)
 
-| # | ¿Por qué? | Respuesta |
-|---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+1. ¿Por qué se escapan defectos de precisión? Porque la verificación no los detecta.
+2. ¿Por qué no los detecta? Porque el conjunto de prueba (ground truth) no incluye los casos donde el OCR falla.
+3. ¿Por qué no los incluye? Porque el set se armó con documentos de buena calidad, no con los difíciles (baja calidad, tablas).
+4. ¿Por qué se armó así? Porque no había un criterio que exigiera cubrir cada tipo de documento del dominio.
+5. ¿Por qué no había criterio? Porque el procedimiento de verificación no define la composición mínima del conjunto de prueba.
 
-### 1.3 Hipótesis de causa raíz
+**Hipótesis de causa raíz:** el procedimiento de verificación no exige un conjunto de prueba representativo (que incluya documentos de baja calidad y layouts complejos), así que la verificación "pasa" con casos fáciles y los defectos reales se escapan.
 
-_(Puede agrupar varias causas; justifique su elección.)_
+**Plan de acción:**
+| Acción | Responsable | Plazo | KPI esperado |
+|---|---|---|---|
+| Definir la composición mínima del ground truth (incluir ≥ 30% de documentos de baja calidad y con tablas) | jgrajalesa | 1 semana | — |
+| Ampliar el conjunto de prueba con esos casos | jgrajalesa | 1 semana | — |
+| Re-verificar el incremento con el nuevo set | jgrajalesa | 2 días | KPI-V2 ≥ 90% |
 
-### 1.4 Plan de acción
+## 3. Hacer (Do)
 
-| Acción | Responsable | Plazo |
-|---|---|---|
-| | | |
-| | | |
+Se ejecuta a pequeña escala: se amplía el conjunto de prueba con 15 documentos difíciles (baja calidad, facturas con tablas) y se re-verifica el módulo OCR. Desviación observada: el reprocesamiento tomó más tiempo del previsto por tener que etiquetar manualmente el texto correcto de los nuevos documentos.
 
-- **Valor del KPI que se espera alcanzar:**
+## 4. Verificar (Check)
 
-## 2. Hacer
+Nueva medición simulada del KPI-V2 tras ampliar el set: **91%** (vs. línea base 72%, meta 90%). La hipótesis se confirma: al verificar contra casos representativos, la verificación detecta los defectos que antes se escapaban.
 
-_(Narre cómo se ejecutó el plan, preferiblemente a pequeña escala o como piloto, y qué desviaciones ocurrieron.)_
+## 5. Actuar (Act)
 
-## 3. Verificar
-
-| Línea base | Meta | Valor nuevo (simulado) |
-|---|---|---|
-| | | |
-
-- **Comparación con la línea base y con la meta:**
-- **¿Se confirma la hipótesis?**
-
-## 4. Actuar
-
-**Si la mejora es suficiente**, indique qué se **estandariza**:
-
-| Artefacto (definición del proceso de la Entrega 1, sección del PMP, plantilla o práctica del equipo) | Cambio que se estandariza |
-|---|---|
-| | |
-
-**Si no lo es**, registre la lección aprendida y describa el siguiente ciclo propuesto (no es necesario simularlo):
-
-- **Lección aprendida:**
-- **Siguiente ciclo propuesto:**
+Como la mejora alcanza la meta, se **estandariza**:
+- Se actualiza el **procedimiento de verificación** (proceso del Paso 7, [[07c-Proceso-Verification]]) para exigir que el conjunto de prueba incluya una cuota mínima de documentos de baja calidad y con tablas.
+- Se registra el cambio en el **PMP** ([[08a-PMP]], sección 8.2).
+- Queda como práctica permanente del equipo (ver [[E2-05a-Practicas-Mejora-Continua]]).

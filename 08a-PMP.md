@@ -7,6 +7,7 @@
 | Versión | Fecha | Secciones que cambiaron | Por qué |
 |---|---|---|---|
 | 1.0 | Cierre Entrega 1 | Versión inicial completa | Entrega 1 (PMP + Contrato) |
+| 2.0 | Cierre Entrega 2 | 6 (control: se agregan KPIs), 8.2 (verificación: nuevo procedimiento de conjunto de prueba) | Entrega 2 (plan de calidad): incorpora medidas de producto/uso, KPIs de proceso, el ciclo PDCA y las prácticas de mejora continua |
 
 ---
 
@@ -46,7 +47,7 @@ OCR (reconocimiento óptico de caracteres), CER/WER (tasa de error por carácter
 
 ## 6. Monitoreo, control y cierre
 
-Seguimiento con el proceso Project Assessment and Control (6.3.2), caracterizado en [[07e-Proceso-Project-Assessment-Control]]. Se controla el avance de la ruta crítica y se autoriza el paso entre hitos (gates). En la Entrega 2 se definen los KPIs de control.
+Seguimiento con el proceso Project Assessment and Control (6.3.2), caracterizado en [[07e-Proceso-Project-Assessment-Control]]. Se controla el avance de la ruta crítica y se autoriza el paso entre hitos (gates). **(v2.0)** El control se ejerce con los KPIs definidos en la Entrega 2: Verification ([[E2-03b-KPI-Verification]]), Risk Management ([[E2-03c-KPI-Risk-Management]]) y Assessment-Control ([[E2-03d-KPI-Project-Assessment-Control]]); las desviaciones activan el ciclo PDCA ([[E2-04a-Ciclo-PDCA]]).
 
 ## 7. Entrega y despliegue del producto
 
@@ -55,7 +56,7 @@ Despliegue incremental en la nube (hito H6). Integración con el gestor document
 ## 8. Planes de procesos de soporte
 
 **8.1 Plan de gestión de riesgos:** proceso Risk Management (6.3.4), registro de riesgos `[RSG-01..05]`, detalle en [[05a-Intro-Gestion-Riesgos]] y [[07d-Proceso-Risk-Management]].
-**8.2 Plan de aseguramiento de calidad, verificación y validación:** proceso Verification (6.4.9) en [[07c-Proceso-Verification]]; validación con SUS. El plan de calidad completo es la Entrega 2.
+**8.2 Plan de aseguramiento de calidad, verificación y validación:** proceso Verification (6.4.9) en [[07c-Proceso-Verification]]; validación con SUS. **(v2.0)** El plan de calidad completo es la Entrega 2: medidas de producto (ISO 25023, [[E2-01a-Seleccion-Caracteristicas]]), calidad en uso (ISO 25022, [[E2-02a-Calidad-En-Uso]]), KPIs de proceso (Paso 3), ciclo PDCA ([[E2-04a-Ciclo-PDCA]]) y prácticas de mejora continua ([[E2-05a-Practicas-Mejora-Continua]]). Como resultado del PDCA, el procedimiento de verificación ahora exige un conjunto de prueba representativo (con documentos de baja calidad y tablas).
 **8.3 Plan de gestión de configuración:** basado en Configuration Management (6.3.5), implementado con GitHub (ramas, commits trazables, releases).
 
 ## 9. Planes adicionales y brechas (gap analysis)
