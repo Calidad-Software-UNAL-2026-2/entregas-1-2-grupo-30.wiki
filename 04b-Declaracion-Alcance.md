@@ -49,6 +49,12 @@
 
 ## EDT / WBS (Estructura de Desglose del Trabajo)
 
+El trabajo se organiza en una rama transversal (gestión) y **tres incrementos** alineados con el modelo de ciclo de vida iterativo e incremental ([[04c-Modelo-Ciclo-Vida]]). Cada incremento es un producto usable que suma valor, e incluye su propia construcción y sus pruebas:
+
+- **Incremento 1 — Núcleo OCR usable:** carga, preprocesamiento y motor OCR (MOD-01, MOD-02, MOD-03). Es el incremento más pesado porque contiene la precisión (≥ 95%).
+- **Incremento 2 — Edición y corrección:** editor con revisión asistida por confianza (MOD-04).
+- **Incremento 3 — Exportación y administración:** exportación/almacenamiento, administración e informes (MOD-05, MOD-06), más la integración con el gestor documental y el despliegue final en la nube.
+
 ```mermaid
 flowchart TD
   P[TextExtract - OCR de Alta Precision]
@@ -56,9 +62,9 @@ flowchart TD
   P --> G[1. Gestion del proyecto]
   P --> R[2. Requisitos y analisis]
   P --> D[3. Diseno]
-  P --> C[4. Construccion por modulos]
-  P --> T[5. Pruebas y calidad]
-  P --> I[6. Integracion y despliegue]
+  P --> I1[4. Incremento 1 - Nucleo OCR usable]
+  P --> I2[5. Incremento 2 - Edicion y correccion]
+  P --> I3[6. Incremento 3 - Exportacion y administracion]
 
   G --> G1[1.1 Plan PMP]
   G --> G2[1.2 Seguimiento y control]
@@ -70,19 +76,18 @@ flowchart TD
   D --> D2[3.2 Modelo de datos]
   D --> D3[3.3 Diseno de interfaz y editor]
 
-  C --> C1[4.1 MOD-01 Carga]
-  C --> C2[4.2 MOD-02 Preprocesamiento]
-  C --> C3[4.3 MOD-03 Motor OCR]
-  C --> C4[4.4 MOD-04 Editor]
-  C --> C5[4.5 MOD-05 Exportacion]
-  C --> C6[4.6 MOD-06 Administracion]
+  I1 --> A1[4.1 MOD-01 Carga e ingesta]
+  I1 --> A2[4.2 MOD-02 Preprocesamiento]
+  I1 --> A3[4.3 MOD-03 Motor OCR]
+  I1 --> A4[4.4 Pruebas de precision del Incremento 1]
 
-  T --> T1[5.1 Pruebas de precision con ground truth]
-  T --> T2[5.2 Pruebas de rendimiento]
-  T --> T3[5.3 Pruebas de usabilidad SUS]
+  I2 --> B1[5.1 MOD-04 Editor y correccion]
+  I2 --> B2[5.2 Pruebas de usabilidad SUS del Incremento 2]
 
-  I --> I1[6.1 Integracion con gestor documental]
-  I --> I2[6.2 Despliegue en la nube]
+  I3 --> C1[6.1 MOD-05 Exportacion y almacenamiento]
+  I3 --> C2[6.2 MOD-06 Administracion e informes]
+  I3 --> C3[6.3 Integracion con gestor documental]
+  I3 --> C4[6.4 Pruebas de rendimiento y despliegue en la nube]
 ```
 
-> El diagrama está en formato Mermaid (GitHub lo renderiza automáticamente). La relación del EDT con los hitos del cronograma se desarrolla en el Paso 6.
+> El diagrama está en formato Mermaid (GitHub lo renderiza automáticamente). Cada incremento del EDT se descompone en actividades con estimación PERT y fechas en el Paso 6 (issues `[ACT-XX]` + vista Roadmap).

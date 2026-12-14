@@ -23,9 +23,9 @@ Complementa la 12207 con prácticas específicas de estimación y cronograma:
 
 ## Cómo el equipo aborda la estimación, el cronograma y el presupuesto
 
-1. Se estima el **tamaño funcional** con Análisis de Puntos de Función (FPA) y se contrasta con **Planning Poker** por módulo.
-2. Del EDT (Paso 4) se derivan las **actividades**, cada una con estimación **PERT** (optimista, probable, pesimista).
-3. Se calcula la **ruta crítica (CPM)** y se construye el **Gantt** (vista Roadmap del Project).
+1. Se estima el **tamaño funcional** con Análisis de Puntos de Función (FPA) y se contrasta con **Planning Poker** por módulo; ambas técnicas se expresan en horas y deben converger.
+2. Del EDT (Paso 4) se derivan las **actividades**, **agrupadas por los tres incrementos** del modelo de ciclo de vida ([[04c-Modelo-Ciclo-Vida]]), cada una con estimación **PERT** (optimista, probable, pesimista).
+3. Se calcula la **ruta crítica (CPM)** y se construye el **Gantt** con fechas reales (vista Roadmap del Project).
 4. Se define el **presupuesto** con reservas de contingencia y de gestión, y la **curva S**.
 
 ---
@@ -77,6 +77,10 @@ Estimación ágil en puntos de historia (escala Fibonacci) por módulo, para con
 | MOD-06 Administración e informes | 8 |
 | **Total** | **84** |
 
-**Lectura:** MOD-03 (motor OCR) y MOD-02/MOD-01 concentran el esfuerzo, coherente con que la precisión es lo más difícil del proyecto. Ambas técnicas (FPA y Planning Poker) coinciden en señalar el núcleo OCR como lo más pesado, lo que da confianza a la estimación.
+**De puntos de historia a horas.** Para contrastar el Planning Poker con el FPA en la misma unidad, se convierten los puntos de historia a horas con un factor de conversión del equipo. Con **~11.5 h por punto** (ritmo propio de un equipo pequeño que incluye análisis, construcción, pruebas y ajuste del incremento):
 
-> El cronograma (PERT + ruta crítica + Gantt) está en los issues `[ACT-XX]` y en la vista Roadmap. El presupuesto y la curva S están en [[06b-Presupuesto-Curva-S]].
+- Esfuerzo (Planning Poker) ≈ 84 × 11.5 = **966 ≈ 970 horas-hombre.**
+
+**Convergencia de las dos técnicas.** FPA estima ≈ 970 h (97 PF × 10 h/PF) y Planning Poker estima ≈ 970 h (84 pts × 11.5 h/pt). Las dos técnicas, partiendo de bases distintas (tamaño funcional vs. estimación ágil por consenso), **coinciden en ~970 horas**, lo que da confianza a la estimación. Además, ambas señalan el mismo núcleo pesado: MOD-03 (motor OCR) y MOD-02/MOD-01, coherente con que la precisión (≥ 95%) es lo más difícil del proyecto.
+
+> El cronograma (actividades agrupadas por incremento, con PERT y ruta crítica) está en los issues `[ACT-XX]` y en la vista Roadmap. El presupuesto y la curva S están en [[06b-Presupuesto-Curva-S]].

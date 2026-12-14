@@ -17,7 +17,7 @@ A esto se suma infraestructura (nube, motor OCR, almacenamiento) estimada en **C
 
 ## Reservas
 
-- **Reserva de contingencia (riesgos conocidos):** se estima con el valor monetario esperado (EMV) de los riesgos del Paso 5. Dado el peso del RSG-01 (precisión) y RSG-03 (rendimiento), se fija en **15% del costo directo ≈ COP 7.870.000**.
+- **Reserva de contingencia (riesgos conocidos):** porcentaje fijo del costo directo para cubrir los riesgos del registro del Paso 5. Dado el peso del RSG-01 (precisión) y RSG-03 (rendimiento), se fija en **15% del costo directo ≈ COP 7.870.000**. Es una reserva de referencia por porcentaje, no un cálculo de valor monetario esperado (el registro de riesgos del Paso 5 usa una escala cualitativa probabilidad × impacto, no probabilidades ni costos numéricos por riesgo).
 - **Línea base de costo = costo directo + contingencia ≈ COP 60.320.000.**
 - **Reserva de gestión (riesgos desconocidos):** 8% de la línea base ≈ **COP 4.826.000**.
 
