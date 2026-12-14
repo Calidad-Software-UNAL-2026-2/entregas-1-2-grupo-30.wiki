@@ -17,9 +17,9 @@ ejercicios son: Paso 5, Paso 6 y los tres procesos mínimos del Paso 7.
 |---|---|
 | jgrajalesa | Paso 5 — gestión de riesgos |
 | jgrajalesa | Paso 6 — estimación, cronograma y presupuesto |
-| jgrajalesa | Paso 7 — proceso 1: _(por definir en Paso 7)_ |
-| jgrajalesa | Paso 7 — proceso 2: _(por definir en Paso 7)_ |
-| jgrajalesa | Paso 7 — proceso 3: _(por definir en Paso 7)_ |
+| jgrajalesa | Paso 7 — proceso 1: Verification (6.4.9) |
+| jgrajalesa | Paso 7 — proceso 2: Risk Management (6.3.4) |
+| jgrajalesa | Paso 7 — proceso 3: Project Assessment and Control (6.3.2) |
 
 ## Estado de la entrega
 
